@@ -85,6 +85,8 @@ $B=\{k\neq c: p_k^T<p_c^T\}$ (Below-Target):
 The objective is
 $L=(1-\lambda)(100\,L_{\mathrm{tar}}+\alpha L_{\mathrm{over}}+\beta L_{\mathrm{below}})+\lambda L_{\mathrm{hard}}$.
 
+## Plug-and-play usage
+
 `RankSplit.py` at the repository root is self-contained (PyTorch only) and can
 be imported directly by any logit-based GKD pipeline. Replace the existing
 distillation term with `ranksplit_loss`; no change to the teacher, the student,
@@ -102,3 +104,4 @@ kd_loss = ranksplit_loss(
 
 loss = (1 - lamb) * kd_loss + lamb * torch.nn.CrossEntropyLoss()(logits_student, target)
 ```
+
