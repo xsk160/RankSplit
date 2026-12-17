@@ -34,9 +34,9 @@ pipelines without additional inference cost.
     ├── dataloader.py            # data loading, splits, teacher outputs
     ├── data_preprocess.py       # CPF data preprocessing
     ├── utils.py                 # logging, seeding, config helpers
-    ├── train.conf.yaml          # hyper-parameters (Cora / SAGE by default)
+    ├── train.conf.yaml          # hyper-parameters
     ├── requirements.txt
-    └── data/cora.npz            # Cora dataset (CPF benchmark)
+    └── data/cora.npz
 ```
 
 ## Requirements
@@ -60,14 +60,13 @@ python train_teacher.py
 python train_student.py
 ```
 
-Defaults are SAGE (teacher), cora (dataset) and MLP (student). The student runs
-one seed (seed 0) by default; `--num_exp 10` repeats seeds 0-9 and reports the
+The student runs one seed (seed 0) by default; `--num_exp 10` repeats seeds 0-9 and reports the
 mean and standard deviation. `--device 0` runs the student on GPU (default is
 CPU). Outputs are saved under `outputs/transductive/<dataset>/`.
 
 ## Configuration
 
-Hyper-parameters are set in `code/train.conf.yaml`; for Cora the defaults are
+Hyper-parameters are set in `code/train.conf.yaml`; the defaults are
 `alpha=30`, `beta=20`, `kd_temperature=1.0`, `lamb=0` and
 `distill_target=pseudo`. `--kd_loss kl` runs the plain KL (GLNN) baseline.
 Other datasets can be placed in `code/data/` and configured in the same file.
@@ -85,7 +84,3 @@ $B=\{k\neq c: p_k^T<p_c^T\}$ (Below-Target):
 
 The objective is
 $L=(1-\lambda)(100\,L_{\mathrm{tar}}+\alpha L_{\mathrm{over}}+\beta L_{\mathrm{below}})+\lambda L_{\mathrm{hard}}$.
-
-
-
-This repository will be continuously updated.
