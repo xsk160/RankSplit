@@ -104,4 +104,3 @@ kd_loss = ranksplit_loss(
 loss = (1 - lamb) * kd_loss + lamb * torch.nn.CrossEntropyLoss()(logits_student, target)
 ```
 
-This repository will be continuously updated.
