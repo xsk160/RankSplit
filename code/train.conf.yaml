@@ -1,0 +1,21 @@
+global:
+  num_layers: 2
+  hidden_dim: 128
+  kd_loss: ranksplit
+  kd_temperature: 1.0
+  lamb: 0.0
+  alpha: 30.0
+  beta: 20.0
+  distill_target: pseudo
+
+cora:
+  SAGE:
+    fan_out: 5,5
+    learning_rate: 0.01
+    dropout_ratio: 0
+    weight_decay: 0.0005
+
+  MLP:
+    learning_rate: 0.01
+    weight_decay: 0.005
+    dropout_ratio: 0.6

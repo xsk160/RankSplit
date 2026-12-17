@@ -1,0 +1,11 @@
+torch>=1.13
+dgl>=1.0
+numpy
+scipy
+scikit-learn
+pandas
+PyYAML
+pytz
+ogb
+category_encoders
+googledrivedownloader
