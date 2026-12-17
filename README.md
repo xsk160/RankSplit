@@ -62,7 +62,7 @@ python train_student.py
 
 The student runs one seed (seed 0) by default; `--num_exp 10` repeats seeds 0-9 and reports the
 mean and standard deviation. `--device 0` runs the student on GPU (default is
-CPU). Outputs are saved under `outputs/transductive/<dataset>/`.
+CPU). Outputs are saved under `outputs/<dataset>/`.
 
 ## Configuration
 
