@@ -16,8 +16,7 @@ class. Starting from an exact decomposition of the KL divergence, it aligns the
 student's probability on the target class with the teacher's top-1 confidence
 and partitions the non-target classes at the target class into separately
 normalized Over-Target and Below-Target groups. The objective is not tied to a
-particular divergence and can be plugged into existing logit-based GKD
-pipelines without additional inference cost.
+particular divergence.
 
 ## Structure
 
@@ -60,7 +59,7 @@ python train_teacher.py
 python train_student.py
 ```
 
-The student runs one seed (seed 0) by default; `--num_exp 10` repeats seeds 0-9 and reports the
+By default the student is trained with seed 0; `--num_exp 10` repeats seeds 0-9 and reports the
 mean and standard deviation. `--device 0` runs the student on GPU (default is
 CPU). Outputs are saved under `outputs/<dataset>/`.
 
@@ -105,3 +104,4 @@ kd_loss = ranksplit_loss(
 loss = (1 - lamb) * kd_loss + lamb * torch.nn.CrossEntropyLoss()(logits_student, target)
 ```
 
+This repository will be continuously updated.
